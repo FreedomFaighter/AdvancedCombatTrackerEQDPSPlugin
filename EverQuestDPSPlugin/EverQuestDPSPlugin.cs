@@ -546,37 +546,24 @@ namespace EverQuestDPS
         {
             {(int)EQSwingType.Melee, new List<string> { "Auto-Attack (Out)" } },
             {(int)EQSwingType.NonMelee, new List<string> { "Skill/Ability (Out)" } },
-            {(int)EQSwingType.DirectDamageSpell, new List<string> { "Direct Damage Spell (Out)"} },
-                {(int)EQSwingType.Bane, new List<string>{"Bane (Out)"} },
-            {(int)EQSwingType.InstantHealing, new List<string> { "Instant Heal (Out)" } },
-            {(int)EQSwingType.HealingOverTime, new List<string> { "Heal Over Time (Out)" } },
-                {(int)EQSwingType.DamageShield, new List<string> { "Damage Shield (Out)"} },
+            {(int)EQSwingType.Bane, new List<string>{"Bane (Out)"} }
         };
             CombatantData.SwingTypeToDamageTypeDataLinksIncoming = new SortedDictionary<int, List<string>>
         {
             {(int)EQSwingType.Melee, new List<string> { "Incoming Damage" } },
             {(int)EQSwingType.NonMelee, new List<string> { "Incoming NonMelee Damage", "Incoming Damage" } },
-            {(int)EQSwingType.DirectDamageSpell, new List<string> { "Direct Damage Spell (Inc)", "Incoming Damage" } },
-            {(int)EQSwingType.InstantHealing, new List<string> { "Instant Heal (Inc)" } },
-            {(int)EQSwingType.SpellOverTime, new List<string> {"Damage Over Time Spell (Inc)", "Incoming Damage" } },
-            {(int)EQSwingType.HealingOverTime, new List<string> { "Heal Over Time (Inc)" } },
-                {(int)EQSwingType.DamageShield, new List<string> { "Damage Shield (Inc)"} },
         };
 
             CombatantData.DamageSwingTypes = new List<int>()
             {
                 (int)EQSwingType.Bane,
-                (int)EQSwingType.DamageShield,
-                (int)EQSwingType.DirectDamageSpell,
-                (int)EQSwingType.SpellOverTime,
                 (int)EQSwingType.Melee,
                 (int)EQSwingType.NonMelee
             };
 
             CombatantData.HealingSwingTypes = new List<int>()
             {
-                (int)EQSwingType.HealingOverTime,
-                (int)EQSwingType.InstantHealing
+                (int)EQSwingType.Healing,
             };
 
             CombatantData.ExportVariables.Clear();
@@ -1273,7 +1260,7 @@ namespace EverQuestDPS
             onLogLineRead.Add(new Tuple<Color, Regex, Action<Match>>(Color.Red, new Regex(RegexString(Properties.PluginRegex.SpellDamage), RegexOptions.Compiled), (match) =>
             {
                 CombatMasterSwingAdd(match,
-                        EQSwingType.Spell
+                        EQSwingType.NonMelee
                         , "special"
                         , new Dnum(Int64.Parse(match.Groups["damagePoints"].Value), match.Groups["typeOfDamage"].Value)
                         , "attackType"
@@ -1289,10 +1276,11 @@ namespace EverQuestDPS
                     {
                         if (match.Groups["overHealPoints"].Success)
                             tags["overheal"] = Int64.Parse(match.Groups["overHealPoints"].Value) - heal.Number;
+                        tags["overTime"] = match.Groups["overTime"].Success;
                     }
 
                     CombatMasterSwingAdd(match,
-                        (match.Groups["overTime"].Success ? EQSwingType.HealingOverTime : EQSwingType.InstantHealing),
+                        EQSwingType.Healing,
                         "special",
                         heal,
                         "healingSpellName",
