@@ -352,7 +352,7 @@ namespace EverQuestDPS
                     else if (sampVariance.Checked)
                         StatisticalProcessors.Variance.varianceCalc = StatisticalProcessors.Variance.sampleVariance;
                     else
-                        StatisticalProcessors.Variance.varianceCalc = default;                 
+                        StatisticalProcessors.Variance.varianceCalc = default;
                 }
                 else
                 {
@@ -413,8 +413,6 @@ namespace EverQuestDPS
         /// <summary>
         /// Sets up the EverQuest environment with the standard information for the ACT application
         /// </summary>
-        /// 
-
         private void SetupEverQuestEnvironment()
         {
             Assembly curas = Assembly.GetExecutingAssembly();
@@ -722,9 +720,9 @@ namespace EverQuestDPS
             }
             ));
             MasterSwing.ColumnDefs.Add("Damage", new MasterSwing.ColumnDef("Damage", true, "VARCHAR(128)", "DamageString", (Data) => { return Data.Damage.ToString(); }, (Data) => { return Data.Damage.ToString(); }, (Left, Right) => { return Left.Damage.CompareTo(Right.Damage); }));
-            MasterSwing.ColumnDefs.Add("Critical", 
-                new MasterSwing.ColumnDef("Critical", false, "BOOLEAN", "Critical", 
-                (Data) => { return String.Empty; }, 
+            MasterSwing.ColumnDefs.Add("Critical",
+                new MasterSwing.ColumnDef("Critical", false, "BOOLEAN", "Critical",
+                (Data) => { return String.Empty; },
                 (Data) => { return String.Empty.ToString(currentCulture)[0].ToString(); }, (Left, Right) => { return Left.Critical.CompareTo(Right.Critical); })
                 {
                     GetCellBackColor = (Data) =>
@@ -775,10 +773,11 @@ namespace EverQuestDPS
                     {
                         return ((Specials)Left.Tags[Properties.PluginRegex.SpecialStringTag]).HasFlag(SpecialParsers.GetSpecialByString(s)).CompareTo(((Specials)Right.Tags[Properties.PluginRegex.SpecialStringTag]).HasFlag(SpecialParsers.GetSpecialByString(s)));
                     })
-                { GetCellBackColor = (Data) =>
+                {
+                    GetCellBackColor = (Data) =>
 
                     ((Specials)Data.Tags[Properties.PluginRegex.SpecialStringTag]).HasFlag(SpecialParsers.GetSpecialByString(s)) ? Color.Black : Color.White
-                 }
+                }
                     );
         }
 
@@ -933,34 +932,34 @@ namespace EverQuestDPS
                 case "ENCHPS-*":
                     return ActGlobals.oFormActMain.CreateDamageString((long)Data.EncHPS, true, false);
                 case "tohit":
-                    lock(precisionObject)
+                    lock (precisionObject)
                         return Data.ToHit.ToString($"F{precisionForDPS}");
                 case "dps":
-                    lock(precisionObject)
+                    lock (precisionObject)
                         return Data.DPS.ToString($"F{precisionForDPS}");
                 case "dps-k":
-                    lock(precisionObject)
+                    lock (precisionObject)
                         return (Data.DPS / 1000.0).ToString($"F{precisionForDPS}");
                 case "dps-*":
                     return ActGlobals.oFormActMain.CreateDamageString((long)Data.DPS, true, true);
                 case "encdps":
-                    lock(precisionObject)
-                       return Data.EncDPS.ToString($"F{precisionForDPS}");
+                    lock (precisionObject)
+                        return Data.EncDPS.ToString($"F{precisionForDPS}");
                 case "encdps-k":
-                    lock(precisionObject)
-                       return (Data.EncDPS / 1000.0).ToString($"F{precisionForDPS}");
+                    lock (precisionObject)
+                        return (Data.EncDPS / 1000.0).ToString($"F{precisionForDPS}");
                 case "encdps-m":
-                    lock(precisionObject)
+                    lock (precisionObject)
                         return (Data.EncDPS / 1000000.0).ToString($"F{precisionForDPS}");
                 case "encdps-*":
                     return ActGlobals.oFormActMain.CreateDamageString((long)Data.EncDPS, true, true);
                 case "enchps":
                     return Data.EncHPS.ToString($"F{precisionForDPS}");
                 case "enchps-k":
-                    lock(precisionObject)
+                    lock (precisionObject)
                         return (Data.EncHPS / 1000.0).ToString($"F{precisionForDPS}");
                 case "enchps-m":
-                    lock(precisionObject)
+                    lock (precisionObject)
                         return (Data.EncHPS / 1000000.0).ToString($"F{precisionForDPS}");
                 case "enchps-*":
                     return ActGlobals.oFormActMain.CreateDamageString((long)Data.EncHPS, true, true);
@@ -1147,29 +1146,29 @@ namespace EverQuestDPS
                 case "ENCHPS-*":
                     return ActGlobals.oFormActMain.CreateDamageString((long)(SelectiveAllies.Sum((cd) => cd.Healed) / Data.Duration.TotalSeconds), true, false);
                 case "tohit":
-                    lock(precisionObject)
+                    lock (precisionObject)
                         return (SelectiveAllies.Sum((cd) => cd.ToHit) / SelectiveAllies.Count).ToString($"F{precisionForDPS}");
                 case "dps":
                 case "encdps":
-                    lock(precisionObject)
+                    lock (precisionObject)
                         return (SelectiveAllies.Sum(cd => cd.Damage) / Data.Duration.TotalSeconds).ToString($"F{precisionForDPS}");
                 case "dps-k":
                 case "encdps-k":
-                    lock(precisionObject)
+                    lock (precisionObject)
                         return ((SelectiveAllies.Sum(cd => cd.Damage) / Data.Duration.TotalSeconds) / Math.Pow(1, 4)).ToString($"F{precisionForDPS}");
                 case "encdps-m":
-                    lock(precisionObject)
+                    lock (precisionObject)
                         return ((SelectiveAllies.Sum(cd => cd.Damage) / Data.Duration.TotalSeconds) / Math.Pow(1, 7)).ToString($"F{precisionForDPS}");
                 case "encdps-*":
                     return ActGlobals.oFormActMain.CreateDamageString((long)(SelectiveAllies.Sum(cd => cd.Damage) / Data.Duration.TotalSeconds), true, true);
                 case "enchps":
-                    lock(precisionObject)
-                       return (SelectiveAllies.Sum((cd) => cd.Healed) / Data.Duration.TotalSeconds).ToString($"F{precisionForDPS}");
+                    lock (precisionObject)
+                        return (SelectiveAllies.Sum((cd) => cd.Healed) / Data.Duration.TotalSeconds).ToString($"F{precisionForDPS}");
                 case "enchps-k":
-                    lock(precisionObject)
+                    lock (precisionObject)
                         return ((SelectiveAllies.Sum((cd) => cd.Healed) / Data.Duration.TotalSeconds) / Math.Pow(1, 4)).ToString($"F{precisionForDPS}");
                 case "enchps-m":
-                    lock(precisionObject)
+                    lock (precisionObject)
                         return ((SelectiveAllies.Sum((cd) => cd.Healed) / Data.Duration.TotalSeconds) / Math.Pow(1, 7)).ToString($"F{precisionForDPS}");
                 case "enchps-*":
                     return ActGlobals.oFormActMain.CreateDamageString((long)(SelectiveAllies.Sum((cd) => cd.Healed) / Data.Duration.TotalSeconds), true, true);
@@ -1215,7 +1214,7 @@ namespace EverQuestDPS
         {
             regexSelf = new Regex(@"(you|your|it|her|him|them)(s|sel(f|ves))", RegexOptions.Compiled);
             possesive = new Regex(Properties.PluginRegex.petAndPlayerName, RegexOptions.Compiled);
-            selfCheck = new Regex(Properties.PluginRegex.selfMatch, RegexOptions.Compiled); 
+            selfCheck = new Regex(Properties.PluginRegex.selfMatch, RegexOptions.Compiled);
         }
 
         /// <summary>
@@ -1225,15 +1224,15 @@ namespace EverQuestDPS
         {
             onLogLineRead = new List<Tuple<Color, Regex, Action<Match>>>();
             beforeLogLineRead = new List<Tuple<Color, Regex, Action<Match>>>();
-            String MeleeAttack = RegexString(@"(?<attacker>.+) (?<attackType>" + $@"{Properties.PluginRegex.attackTypes}" + @")(|s|es|bed) (?<victim>.+)(\sfor\s)(?<damageAmount>[\d]+) ((?:point)(?:s|)) of damage.(?:\s\((?<" + $@"{ Properties.PluginRegex.DamageSpecial}" + @">.+)\)){0,1}");
+            String MeleeAttack = RegexString(@"(?<attacker>.+) (?<attackType>" + $@"{Properties.PluginRegex.attackTypes}" + @")(|s|es|bed) (?<victim>.+)(\sfor\s)(?<damageAmount>[\d]+) ((?:point)(?:s|)) of damage.(?:\s\((?<" + $@"{Properties.PluginRegex.DamageSpecial}" + @">.+)\)){0,1}");
             String Evasion = RegexString(@"(?<attacker>.*) tries to (?<attackType>\S+) (?:(?<victim>(.+)), but \1) (?:(?<evasionType>" + $@"{Properties.PluginRegex.evasionTypes}" + @"))(?:\swith (your|his|hers|its) (shield|staff)){0,1}!(?:[\s][\(](?<evasionSpecial>.+)[\)]){0,1}");
             ActGlobals.oFormEncounterLogs.LogTypeToColorMapping.Clear();
-            onLogLineRead.Add(new Tuple<Color, Regex, Action<Match>>(Color.Red, new Regex(RegexString(MeleeAttack), RegexOptions.Compiled), (match) =>
+            onLogLineRead.Add(new Tuple<Color, Regex, Action<Match>>(Color.Red, new Regex(MeleeAttack, RegexOptions.Compiled), (match) =>
             {
                 Tuple<String, String> petTypeAndName = GetPetTypeAndPlayerName(ReplaceSelfWithCharacterName(match.Groups["attacker"].Value));
                 Tuple<String, String> victimPetTypeAndName = GetPetTypeAndPlayerName(match.Groups["victim"].Value);
                 DateTime dateTimeOfLogLine = ParseEQTimeStampFromLog(match.Groups[Properties.PluginRegex.dateTimeOfLogLine].Value);
-                
+
                 if (ActGlobals.oFormActMain.SetEncounter(ActGlobals.oFormActMain.LastKnownTime, ReplaceSelfWithCharacterName(petTypeAndName.Item2), ReplaceSelfWithCharacterName(victimPetTypeAndName.Item2)))
                 {
                     if (chilled != default)
@@ -1289,7 +1288,7 @@ namespace EverQuestDPS
                     void tagsAction(Dictionary<string, object> tags)
                     {
                         if (match.Groups["overHealPoints"].Success)
-                            tags["overheal"] = Int64.Parse(match.Groups["overHealPoints"].Value) - heal.Number ;
+                            tags["overheal"] = Int64.Parse(match.Groups["overHealPoints"].Value) - heal.Number;
                     }
 
                     CombatMasterSwingAdd(match,
@@ -1505,7 +1504,7 @@ namespace EverQuestDPS
         {
             if (specials.Success)
             {
-                return 
+                return
                     ((specials.Value.Contains(Properties.PluginRegex.CripplingBlow) ? Specials.CripplingBlow : Specials.None) |
                     (specials.Value.Contains(Properties.PluginRegex.WildRampage) ? Specials.WildRampage : Specials.None) |
                     (specials.Value.Contains(Properties.PluginRegex.Twincast) ? Specials.Twincast : Specials.None) |
@@ -1524,12 +1523,12 @@ namespace EverQuestDPS
         #region String Parsing
 
         private void CombatMasterSwingAdd(
-            Match match, 
-            EQSwingType eqst, 
-            String specialMatchGroup, 
-            Dnum damage, 
-            String attackTypeMatchGroup, 
-            String typeOfResource, 
+            Match match,
+            EQSwingType eqst,
+            String specialMatchGroup,
+            Dnum damage,
+            String attackTypeMatchGroup,
+            String typeOfResource,
             Action<Dictionary<string, object>> tagsAction)
         {
             DateTime dateTimeOfLogLine = ParseEQTimeStampFromLog(match.Groups[Properties.PluginRegex.dateTimeOfLogLine].Value);
@@ -1548,16 +1547,16 @@ namespace EverQuestDPS
                 bool critical = match.Groups[specialMatchGroup].Value.Contains(Properties.PluginRegex.Critical);
                 String healName = match.Groups[attackTypeMatchGroup].Success ? match.Groups[attackTypeMatchGroup].Value : "unnamed heal";
                 String attacker = ReplaceSelfWithCharacterName(attackerPetTypeAndName.Item2);
-                    AddMasterSwing(
-                    eqst
-                    , critical
-                    , damage
-                    , healName
-                    , dateTimeOfLogLine
-                    , attacker
-                    , typeOfResource
-                    , CheckIfSelf(victimPetTypeAndName.Item2) ? attackerPetTypeAndName.Item2 : ReplaceSelfWithCharacterName(victimPetTypeAndName.Item2)
-                    , tags);
+                AddMasterSwing(
+                eqst
+                , critical
+                , damage
+                , healName
+                , dateTimeOfLogLine
+                , attacker
+                , typeOfResource
+                , CheckIfSelf(victimPetTypeAndName.Item2) ? attackerPetTypeAndName.Item2 : ReplaceSelfWithCharacterName(victimPetTypeAndName.Item2)
+                , tags);
             }
             else
             {
